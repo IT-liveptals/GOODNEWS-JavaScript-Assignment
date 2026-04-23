@@ -1,0 +1,424 @@
+
+VARIABLES (let, const)
+
+What is a variable?
+  A variable is a container used to store data in a program.
+  Example
+  let name = "John";
+
+Why do we need variables in programming?
+  To store, reuse, and manipulate data.
+
+Can a program work without storing data?
+  Not really. Most programs need data to function.
+
+
+
+let vs const
+
+What is the difference between let and const?
+  Let allows reassigning of value while in const values must be assigned immediately.
+
+When should you use let?
+  Use when the value may change.
+  Example
+  let age = 20;
+  age = 21;
+
+When should you use const?
+  Use when the value should not change.
+  const pi = 3.14;
+
+What happens if you try to reassign const variable?
+  It result to error
+  const x = 5;
+  x = 10;  Error
+
+
+
+Reassignment vs Mutation
+
+Can you change the value of a const variable?
+  No you can not
+  let x = 5;
+  x = 10;
+
+Can you modify the content of a const object or array?
+  Yes you can
+  const person = { name: "John" };
+  person.name = "Mike"; //  allowed
+
+What is the difference between reassigning and mutating?
+  Reassigning means giving a new value to a variable itself.
+  Mutation means changing the contents of a value without changing the variable itself.
+
+
+SCOPE
+
+What is block scope?
+  It means a variable is only accessible inside the block {} where it is defined.
+
+If a variable is decleared inside {} can it be accessed outside?
+  No, you can't
+
+Do let and const behave same in terms of scope?
+  Yes, they do:(both block-scoped)
+
+
+
+HOISTING & TDZ
+
+Can you use variable before declaring it?
+  Yes, can depending on how the variable is decleared
+  var → Yes (undefined)
+  let/const →  Error
+
+What happens if you try with let or const?
+  It will crash the program
+
+What happens when you access a variable before it is decleared?
+  The program stops with reference error.
+
+What do you think the temporal Dead Zone (TDZ) means?
+  Time between declaration and initialization where variable cannot be used.
+
+
+
+DATA TYPES
+
+What type of data is a string,number,boolean
+  They are primitive data types
+
+ String → "Hello"
+ Number → `\10
+ Boolean → true / false
+ 
+What is the difference between null vs undefined?
+  Undefined means a variable has been decleared but not given a value
+  while
+  Null is an intentional absence of value.
+
+When does variable become undefined?
+  When a variable id declared but not assigned:
+
+
+
+Complex Types
+
+What is an Object
+  An object is a non-primitive data type used to dtore key-value pairs
+
+What is an array
+  An array is a special type of object used to store multiple values in order.
+
+How is an array different from an object?
+  Object stores data using keeys while arrays stores data using indexs.
+
+
+
+Advanced Types
+
+What is a symbol and why is it unique?
+  A symbol is a primitive data type in java script used to create unique identifiers.
+  It is unique because it is mainly used when a value that is a guaranteed to be different from all other values.
+
+What is BigInt and when would you need it?
+  It is used to represent very large integers.
+  Needed in very large number and precise calculations
+  js
+  const big = 12345678901234567890n;
+
+
+
+TYPE COERCION
+
+What is type coercion?
+  It is an automatic conversion between types.
+
+Why does javascript convert types automatically?
+  To avoid error and make expressions work
+
+What is implicit type coercion?
+  Java Script converts types for you
+
+What is explicit type conversion?
+  You convert types yourself.
+
+Equality
+==vs===
+
+| Operator | Meaning                |
+| -------- | ---------------------- |
+| ==       | loose (converts types) |
+| ===      | strict (no conversion) |
+
+Why == is risky?
+  Because it converts types unexpectedly.
+
+Truthy & Falsy
+
+Falsy values:
+
+false
+ 0
+ "" (empty string)
+ null
+ undefined
+ NaN
+
+ Is "0" truthy?
+  Yes
+
+Is empty array truthy?
+ Yes
+
+
+
+OPERATORS
+
+Arithmetic
+  + - * / %
+
+Division
+  10 / 2 = 5
+
+Modulus
+
+js
+  10 % 3 = 1
+
+Comparison
+  Returns **true/false**
+  js
+  5 > 3 // true
+
+Logical
+
+AND &&
+  Both must be true
+
+OR ||
+  One must be true
+
+NOT !
+  Reverses value
+
+Ternary (one-line if)
+  js
+  condition ? value1 : value2;
+
+Nullish ??
+  Returns value if NOT null/undefined
+  js
+  null ?? "default" // "default"
+
+Difference from |`
+  || treats 0, "" as false
+  ?? only checks null/undefined
+
+
+
+CONTROL FLOW
+
+Conditionals
+  Program decides using conditions.
+  js
+  if (x > 5) { }
+
+When to use if/else
+  For general conditions
+
+When to use switch
+  When checking many fixed values
+
+Loops
+
+Why loops?
+  To repeat tasks
+
+
+Types
+
+for
+  js
+  for (let i = 0; i < 5; i++) {}
+
+
+while
+  Runs while condition is true
+
+do...while
+  Runs at least once
+
+for...in
+  For object keys
+
+for...of
+  For arrays
+
+break
+  Stops loop
+
+continue
+  Skips current iteration
+
+
+
+FUNCTIONS
+
+What is a function?
+  Reusable block of code.
+
+Why important?
+  Avoid repetition
+
+Types
+
+Function declaration
+  js
+  function add(a, b) {}
+  
+Function expression
+  js
+  const add = function(a, b) {};
+
+Arrow function
+  js
+  const add = (a, b) => a + b;
+
+Difference
+
+Arrow functions:
+  shorter
+  no own this
+
+Parameters
+
+Missing argument
+  Becomes undefined
+
+Default parameters
+  js
+  function greet(name = "Guest") {}
+
+Rest parameters
+  js
+  function sum(...nums) {}
+  Collects multiple values into array.
+
+
+
+SCOPE & CLOSURES
+
+Scope Types
+ Global
+ Function
+ Block
+
+Lexical Scope
+  Inner functions access outer variables.
+
+Closures
+  Function remembers variables even after execution.
+  js
+  function outer() {
+    let x = 10;
+    return function() {
+      console.log(x);
+    }
+  }
+
+Use cases
+  Data privacy
+  Callbacks
+
+this KEYWORD
+
+What is `this`?
+Refers to current object/context.
+
+Does it always mean same?
+  No
+
+Global
+  `this` → window (browser)
+
+Inside object
+  js
+  const obj = {
+    name: "John",
+    show() { console.log(this.name); }
+  }
+
+call, apply, bind
+  Used to control `this`.
+
+Why?
+  To reuse functions with different objects
+
+Arrow functions
+  They do not have their own `this`
+
+---
+
+
+DOM
+
+What is DOM?
+  HTML structure represented as objects.
+
+How JS interacts?
+  By selecting and modifying elements.
+
+Selecting
+  js
+  document.querySelector("p");
+
+querySelectorAll
+  Returns list of elements
+
+Creating elements
+  js
+  const div = document.createElement("div");
+  document.body.appendChild(div);
+
+Styling
+
+classList
+  js
+  element.classList.add("active");
+
+dataset
+  Used for custom data attributes
+
+
+
+EVENTS
+
+What is an event?
+  User action (click, scroll, etc.)
+
+Handling
+  js
+  button.addEventListener("click", function() {});
+
+What happens on click?
+  Function runs
+
+Event Flow
+
+Bubbling
+  Event goes from child → parent
+
+Capturing
+  Parent → child
+
+Event Delegation
+  Attach event to parent instead of many children.
+
+Control
+  preventDefault
+  Stops default behavior
+  stopPropagation
+  Stops event from moving up/down
+
